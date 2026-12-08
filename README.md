@@ -126,9 +126,9 @@ worldParameters: {
   // The folder of the files a scenario uploads (the pack ships upload-test.png and not-allowed.exe).
   fixtures: 'node_modules/@webship-js/dokuwiki-steps/tests/fixtures',
   users: {
-    administrator: { username: 'administrator', password: process.env.WIKI_ADMINISTRATOR_PASSWORD },
-    editor: { username: 'editor', password: process.env.WIKI_EDITOR_PASSWORD },
-    reader: { username: 'reader', password: process.env.WIKI_READER_PASSWORD },
+    administrator: { username: 'administrator', password: process.env.WIKI_ADMINISTRATOR_PASSWORD || 'dD.123123ddd' },
+    editor: { username: 'editor', password: process.env.WIKI_EDITOR_PASSWORD || 'dD.123123ddd' },
+    reader: { username: 'reader', password: process.env.WIKI_READER_PASSWORD || 'dD.123123ddd' },
   },
   // The administration's own security check loads a file of the data folder expecting a 403, and the browser logs
   // that refusal in its console: it is the wiki working as it should, not a fault.
