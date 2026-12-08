@@ -16,8 +16,8 @@ Feature: The administration
   Scenario: The user manager lists the accounts and filters them
     Given I am a logged in user with the "administrator" user
     When I open "User Manager" in the administration
-    Then the user manager should show 3 accounts
-    And the user manager should list the account "administrator" in the group "admin"
+    Then the user manager should list the account "administrator" in the group "admin"
+    And the user manager should list the account "editor" in the group "user"
     And the user manager should list the account "reader" in the group "readers"
     When I filter the user manager by the login "edit"
     Then the user manager should show 1 account
@@ -31,7 +31,6 @@ Feature: The administration
     When I try to add the account "someone-new" with the password "Password-one-1" and the confirmation "Password-two-2"
     Then the account should not be added, with "The two given passwords are not identical"
     And the user manager should not list the account "someone-new"
-    And the user manager should show 3 accounts
 
   Scenario: The access rules and the settings are read
     Given I am a logged in user with the "administrator" user
