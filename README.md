@@ -324,6 +324,10 @@ The logo is the DokuWiki logo the release ships (`lib/tpl/dokuwiki/images/dokuwi
 under the GPL-2.0 of DokuWiki. DokuWiki and its logo are its authors'; it is shown only to name the software the pack
 tests, and is not covered by the pack's licence.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).

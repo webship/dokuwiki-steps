@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/dokuwiki-steps",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Cucumber step definitions for DokuWiki, the open-source wiki that keeps its pages in files, a pack for webship-js (Playwright and Cucumber): signing in and out and the refusals, reading a page and its namespace, editing it with the toolbar, preview, summary and minor change, and the refusals (read only, spam, a lock), old revisions and the diff, recent changes, search and the sitemap, the media manager upload, access refusals, the administration, the user manager (refusals only), the access rules and settings read only, and the system check and error pages. What a scenario adds is removed at its end; a page it changes is put back.",
   "main": "tests/step-definitions/dokuwiki-helpers.js",
   "files": [
@@ -40,6 +40,10 @@
     "e2e-testing"
   ],
   "author": "Webship.co",
+  "funding": {
+    "type": "individual",
+    "url": "https://webship.co/sponsor"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
