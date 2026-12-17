@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/dokuwiki-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/dokuwiki-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/dokuwiki-steps) · [GitHub](https://github.com/webship/dokuwiki-steps) · [Issues](https://github.com/webship/dokuwiki-steps/issues) · [Changelog](https://github.com/webship/dokuwiki-steps/blob/2.0.x/CHANGELOG.md) · [Docs](https://webship.co/docs/webship-js/2.0.x/dokuwiki-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing DokuWiki, the open-source wiki that keeps its pages in files, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what people do with a wiki:
@@ -159,6 +163,16 @@ npx cucumber-js tests/features/edit.feature                   # one feature
 CUCUMBER_TAGS=@media npx cucumber-js                          # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/dokuwiki-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-dokuwiki`](https://webship.co/docs/webship-workspace/1.0.x/plugins/dokuwiki) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-dokuwiki#install).
+
 ## Steps
 
 Each step's JSDoc in [`tests/step-definitions/`](tests/step-definitions) gives five ways to write it and what it says
@@ -275,6 +289,18 @@ when it fails.
 - A missing page answers 200 with "This topic does not exist yet" (the default `send404 = 0`).
 - Saving the same text again makes no revision; saving no text deletes the page.
 - After an upload the uploader has no file input until its tab is opened again: the step opens it every time.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of DokuWiki (the build makes them with its own tools).
+
+| User | Role in DokuWiki | What they can do |
+| --- | --- | --- |
+| `administrator` | groups admin,user | Superuser: admin, ACL, plugins |
+| `editor` | group user | Edits and uploads |
+| `reader` | group readers (custom, ACL read) | Reads public pages only |
+
+Roles as DokuWiki documents them: https://www.dokuwiki.org/acl
 
 ## Test users
 
